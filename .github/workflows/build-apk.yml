@@ -44,14 +44,38 @@ jobs:
 
       - name: Build Debug APK
         run: |
+          set -o pipefail
+          GRADLE_CMD="gradle"
           if [ -x ./gradlew ]; then
-            ./gradlew assembleDebug --no-daemon --stacktrace --console=plain
+            GRADLE_CMD="./gradlew"
           elif [ -f ./gradlew ]; then
             chmod +x ./gradlew
-            ./gradlew assembleDebug --no-daemon --stacktrace --console=plain
-          else
-            gradle assembleDebug --no-daemon --stacktrace --console=plain
+            GRADLE_CMD="./gradlew"
           fi
+
+          echo "Using Gradle command: $GRADLE_CMD"
+          "$GRADLE_CMD" --version
+
+          if ! "$GRADLE_CMD" assembleDebug --no-daemon --stacktrace --info --console=plain 2>&1 | tee gradle-build.log; then
+            echo ""
+            echo "=== GRADLE FAILURE SUMMARY ==="
+            (grep -n -C 5 -E "FAILURE:|What went wrong:|Execution failed for task|Caused by:|e: file://" gradle-build.log | tail -n 120) || true
+            echo ""
+            echo "=== LAST 80 LINES OF GRADLE LOG ==="
+            tail -n 80 gradle-build.log || true
+            exit 1
+          fi
+
+          ls -lh app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload Gradle build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gradle-build-log
+          path: gradle-build.log
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Upload FAST-EMOTE-APK artifact
         uses: actions/upload-artifact@v7
