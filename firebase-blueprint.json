@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "Emote": {
+      "title": "Emote",
+      "description": "A tactical gaming emote item with preview media, rarity, category, and curation flags.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Display name of the emote (1-60 chars)." },
+        "description": { "type": "string", "description": "Short tactical description of the emote." },
+        "category": { "type": "string", "description": "Primary emote category name." },
+        "rarity": { "type": "string", "enum": ["LEGENDARY", "EPIC", "RARE", "COMMON"] },
+        "previewUrl": { "type": "string", "description": "Optional URL or media URI for animated GIF/video preview." },
+        "thumbnailUrl": { "type": "string", "description": "Optional URL or media URI for thumbnail artwork." },
+        "previewMediaType": { "type": "string", "enum": ["stage", "gif", "video", "image"] },
+        "stagePreset": { "type": "string", "description": "Built-in realistic 3D stage visual preset key." },
+        "durationSec": { "type": "integer", "description": "Animation loop duration in seconds." },
+        "popularFlag": { "type": "boolean" },
+        "trendingFlag": { "type": "boolean" },
+        "newFlag": { "type": "boolean" },
+        "featuredFlag": { "type": "boolean" },
+        "archived": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdBy": { "type": "string", "description": "Admin UID who created the emote." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": [
+        "name", "description", "category", "rarity", "previewUrl", "thumbnailUrl",
+        "previewMediaType", "stagePreset", "durationSec", "popularFlag",
+        "trendingFlag", "newFlag", "featuredFlag", "archived", "visibility",
+        "createdBy", "createdAt", "updatedAt"
+      ]
+    },
+    "EmoteCategory": {
+      "title": "EmoteCategory",
+      "description": "An emote category entry managed by admins.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "active", "sortOrder", "createdBy", "createdAt", "updatedAt"]
+    },
+    "AppLinksConfig": {
+      "title": "AppLinksConfig",
+      "description": "Configurable community support links managed by authorized admins.",
+      "type": "object",
+      "properties": {
+        "telegramUrl": { "type": "string" },
+        "youtubeUrl": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["telegramUrl", "youtubeUrl", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "AdminEntry": {
+      "title": "AdminEntry",
+      "description": "Authorized admin role registry document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "active": { "type": "boolean" },
+        "email": { "type": "string" },
+        "grantedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["active", "email", "grantedBy", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile isolated to the authenticated owner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "email", "photoUrl", "createdAt", "updatedAt"]
+    },
+    "FavoriteEmote": {
+      "title": "FavoriteEmote",
+      "description": "User-saved favorite emote reference.",
+      "type": "object",
+      "properties": {
+        "emoteId": { "type": "string" },
+        "emoteName": { "type": "string" },
+        "rarity": { "type": "string", "enum": ["LEGENDARY", "EPIC", "RARE", "COMMON"] },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["emoteId", "emoteName", "rarity", "category", "createdAt", "updatedAt"]
+    },
+    "RecentEmote": {
+      "title": "RecentEmote",
+      "description": "User's recently viewed emote entry.",
+      "type": "object",
+      "properties": {
+        "emoteId": { "type": "string" },
+        "emoteName": { "type": "string" },
+        "rarity": { "type": "string", "enum": ["LEGENDARY", "EPIC", "RARE", "COMMON"] },
+        "category": { "type": "string" },
+        "viewCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["emoteId", "emoteName", "rarity", "category", "viewCount", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/emotes/{emoteId}": {
+      "schema": { "$ref": "#/entities/Emote" },
+      "description": "Shared emote catalog readable by signed-in users and writable only by admins."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/EmoteCategory" },
+      "description": "Custom categories added by authorized admins."
+    },
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/AppLinksConfig" },
+      "description": "App configuration doc ('links') for Telegram Support and YouTube channel URLs."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminEntry" },
+      "description": "Admin role grants keyed by user UID."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile data accessible only by the owner."
+    },
+    "/users/{userId}/favorites/{emoteId}": {
+      "schema": { "$ref": "#/entities/FavoriteEmote" },
+      "description": "User's favorite emotes subcollection."
+    },
+    "/users/{userId}/recently_viewed/{emoteId}": {
+      "schema": { "$ref": "#/entities/RecentEmote" },
+      "description": "User's recently viewed emotes subcollection."
+    }
+  }
+}

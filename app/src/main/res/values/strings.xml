@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">FAST EMOTE</string>
+    <string name="brand_tagline">TACTICAL EMOTE ARENA</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_emotes">Emotes</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_categories">Categories</string>
+    <string name="nav_profile">Profile</string>
+    <string name="search_emotes_hint">Search emotes, rarity, or style...</string>
+    <string name="action_search">Search</string>
+    <string name="action_play">Play</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_loop">Loop</string>
+    <string name="action_fullscreen">Fullscreen</string>
+    <string name="action_share_emote">Share Emote</string>
+    <string name="action_favorite">Favorite</string>
+    <string name="btn_telegram_support">TELEGRAM SUPPORT</string>
+    <string name="btn_watch_youtube">WATCH ON YOUTUBE</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="admin_panel_title">ADMIN COMMAND PANEL</string>
+    <string name="admin_access_denied">Access Restricted: Authorized admin account required.</string>
+    <string name="empty_favorites_title">No Favorite Emotes Yet</string>
+    <string name="empty_favorites_subtitle">Tap the heart icon on any emote to lock it into your quick-access favorites loadout.</string>
+    <string name="empty_emotes_title">No Matching Emotes</string>
+    <string name="empty_emotes_subtitle">Try clearing your search query or switching to another emote category.</string>
+    <string name="error_retry">Retry</string>
+    <string name="loading_arena">LOADING EMOTE ARENA...</string>
+    <string name="privacy_policy_title">Privacy Policy</string>
+    <string name="privacy_policy_body">FAST EMOTE uses Google Sign-In exclusively to personalize your favorites loadout, recently viewed emotes, and authorized admin access. Your account profile, favorites, and recently viewed history are stored privately under your user ID in Cloud Firestore and are never sold or shared with third parties. You may sign out at any time from your Profile.</string>
+    <string name="about_app_title">About FAST EMOTE</string>
+    <string name="about_app_body">FAST EMOTE is a tactical PC-inspired gaming emote showcase and selection suite built for competitive battle-royale enthusiasts. Browse high-impact emotes by rarity and category, preview smooth animations in real time or fullscreen, curate your favorites, and stay connected via official Telegram and YouTube channels.</string>
+</resources>

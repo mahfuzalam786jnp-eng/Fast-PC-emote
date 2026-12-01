@@ -1,0 +1,6 @@
+{
+  "name": "FAST EMOTE",
+  "description": "Premium gaming emote gallery and PC-style emote selection app with animated previews, favorites, categories, community links, and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
