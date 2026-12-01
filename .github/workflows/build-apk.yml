@@ -45,6 +45,7 @@ jobs:
       - name: Build Debug APK
         run: |
           set -o pipefail
+          : > gradle-build-log.txt
           GRADLE_CMD="gradle"
           if [ -x ./gradlew ]; then
             GRADLE_CMD="./gradlew"
@@ -53,29 +54,35 @@ jobs:
             GRADLE_CMD="./gradlew"
           fi
 
-          echo "Using Gradle command: $GRADLE_CMD"
-          "$GRADLE_CMD" --version
+          set +e
+          {
+            echo "Using Gradle command: $GRADLE_CMD"
+            "$GRADLE_CMD" --version &&
+            "$GRADLE_CMD" assembleDebug --no-daemon --stacktrace --info --console=plain
+          } 2>&1 | tee gradle-build-log.txt
+          BUILD_EXIT=${PIPESTATUS[0]}
+          set -e
 
-          if ! "$GRADLE_CMD" assembleDebug --no-daemon --stacktrace --info --console=plain 2>&1 | tee gradle-build.log; then
+          if [ "$BUILD_EXIT" -ne 0 ]; then
             echo ""
             echo "=== GRADLE FAILURE SUMMARY ==="
-            (grep -n -C 5 -E "FAILURE:|What went wrong:|Execution failed for task|Caused by:|e: file://" gradle-build.log | tail -n 120) || true
+            (grep -n -C 5 -E "FAILURE:|What went wrong:|Execution failed for task|Caused by:|e: file://" gradle-build-log.txt | tail -n 120) || true
             echo ""
             echo "=== LAST 80 LINES OF GRADLE LOG ==="
-            tail -n 80 gradle-build.log || true
-            exit 1
+            tail -n 80 gradle-build-log.txt || true
+            exit "$BUILD_EXIT"
           fi
 
           ls -lh app/build/outputs/apk/debug/app-debug.apk
 
-      - name: Upload Gradle build log on failure
-        if: failure()
+      - name: Upload Gradle build log
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: gradle-build-log
-          path: gradle-build.log
-          if-no-files-found: ignore
-          retention-days: 7
+          path: gradle-build-log.txt
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Upload FAST-EMOTE-APK artifact
         uses: actions/upload-artifact@v7
